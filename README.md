@@ -34,8 +34,6 @@ Throughout these labs, I will design, configure, test, and troubleshoot simulate
 
 ## Lab Documentation
 
-## Lab Documentation
-
 Each lab will include:
 
 - The lab objectives
