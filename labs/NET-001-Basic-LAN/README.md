@@ -216,11 +216,11 @@ I generated an ICMP Echo Request from PC0 to PC1 and examined the outbound PDU d
 ## Skills Demonstrated
 
 - Basic LAN design and implementation.
-- Star topology design.
+- Star topology network design.
 - Simulated Ethernet cabling, connecting workstations, a switch, and basic port configuration.
 - Static IPv4 addressing and subnet mask configuration.
 - Basic Cisco IOS command-line navigation.
-- Switch hostname and interface description configuration.
+- Switching hostname and interface description configuration.
 - Running and startup configuration management.
 - Network connectivity testing using ICMP.
 - Network troubleshooting and root cause identification.
