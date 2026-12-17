@@ -9,7 +9,7 @@
 
 ## Lab Overview
 
-The purpose of this lab was to design and configure my first network environment using a Cisco 2960 switch and four workstations. I built the network using a star topology design, where all of the workstations were connected to a central switch and configured within the same IPv4 subnet. I then assigned static IPv4 addresses and configured subnet masks on each workstation, configured basic switch settings using the Cisco IOS CLI, and verified connectivity between all four workstations through the switch by using ping commands.
+The purpose of doing this lab was to design and configure my first network environment using a Cisco 2960 switch and four workstations. I built this network using a star topology design, where all four workstations were connected to a central switch and configured within the same IPv4 subnet. I created this lab to serve as a foundation for building more complex networks in the future.
 
 ## Lab Objectives
 
@@ -32,7 +32,7 @@ The purpose of this lab was to design and configure my first network environment
 
 ## Network Topology
 
-The network was designed using a star topology with one Cisco 2960-24TT switch and four workstations. Each workstation was connected directly to the switch using an Ethernet cable through its FastEthernet interface.
+The network contained one Cisco 2960-24TT switch and four workstations. Each workstation was connected directly to the switch using an Ethernet cable through its FastEthernet interface.
 
 | Workstation | Workstation Interface | Switch Interface |
 |---|---|---|
@@ -41,7 +41,7 @@ The network was designed using a star topology with one Cisco 2960-24TT switch a
 | PC2 | FastEthernet0 | FastEthernet0/3 |
 | PC3 | FastEthernet0 | FastEthernet0/4 |
 
-All four workstations belong to the same subnet, which I learned means they can communicate with one another without requiring a default gateway.
+All four workstations belong to the same subnet, which I learned means they can communicate with one another without needing a default gateway.
 
 ## IP Addressing Scheme
 
