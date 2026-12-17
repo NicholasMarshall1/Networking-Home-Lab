@@ -43,6 +43,9 @@ The network contained one Cisco 2960-24TT switch and four workstations. Each wor
 
 All four workstations belong to the same subnet, which I learned means they can communicate with one another without needing a default gateway.
 
+### Network Screenshot
+![Network Topology](screenshots/01-network-topology.png)
+
 ## IP Addressing Scheme
 
 I configured each workstation with static private IPv4 address and a /24 subnet mask. 
@@ -61,6 +64,10 @@ I configured each workstation with static private IPv4 address and a /24 subnet 
 - **Broadcast Address:** 192.168.1.255
 - **Usable Host Range:** 192.168.1.1 - 192.168.1.254
 - **Total Usable Host Addresses:** 254
+
+### IPv4 Configuration Screenshot
+
+![IPv4 Configuration](screenshots/02-PC0-IPv4-Configuration.png)
 
 ## Device Configurations
 
@@ -99,6 +106,14 @@ I verified that all four connected interfaces were up and running and reviewed t
 | `show running-config` | Review the active configuration |
 | `copy running-config startup-config` | Save the configuration |
 
+### Switch Interface Verification
+
+![Switch Interface Verification](screenshots/03-Switch-Interface-Verification.png)
+
+### Switch Running Configuration
+
+![Switch Running Configuration](screenshots/04-Switch-Running-Configuration.png)
+
 ## Connectivity Testing
 
 I verified connectivity between the four workstations by running ping commands through the command prompt using the Internet Control Message Protocol (ICMP).
@@ -116,6 +131,10 @@ After resolving an incorrect IPv4 configuration on PC1, I successfully verified 
 
 All of the six connectivity tests were successful, and had 0% packet loss in the final three tests from the PC0 workstation.
 
+### Successful Connectivity Tests
+
+![Successful Connectivity Tests](screenshots/06-Successful-Connectivity-Test.png)
+
 ## Troubleshooting - Incorrect IPv4 Configuration
 
 | Configuration | PC0 | PC1 (Incorrect) |
@@ -125,6 +144,10 @@ All of the six connectivity tests were successful, and had 0% packet loss in the
 | Network Address | 192.168.1.0 | 192.68.1.0 |
 
 The only connectivity issue I encountered in this lab was during my attempt to ping PC1 from PC0. After running the command, I received no response, resulting in 100% packet loss. I immediately suspected that it was an IP misconfiguration. I returned to PC1's IP configuration settings, and lo and behold, the IP address had been entered as 192.68.1.11 instead of 192.168.1.11. This placed PC1 on a different subnet from the other workstations. After correcting the issue, I reran the command and received 0% packet loss.
+
+### Failed Connectivity Test
+
+![Failed Connectivity Test](screenshots/05-Failed-Connectivity-Test..png)
 
 ### Connectivity Results
 
@@ -148,6 +171,7 @@ I viewed the ARP table on PC0 using the following command:
 ```cmd
 arp -a
 ```
+![ARP Table](screenshots/07-ARP-Table.png)
 
 ### MAC Address Table
 
@@ -162,6 +186,8 @@ show mac address-table
 ### MAC Address Aging
 
 When I initially viewed the switch's MAC address table, it was empty. After doing some research I learned that there is a default 300-second MAC address aging period, which was most likely the reason for the MAC address table being empty. To solve this issue, I pinged the workstations again and reran the command `show mac address-table`. The switch successfully learned all four workstations' MAC addresses and their associated switch ports.
+
+![Switch MAC Address Table](screenshots/08-Switch-MAC-Address-Table.png)
 
 ## Packet Analysis
 
@@ -182,6 +208,10 @@ I generated an ICMP Echo Request from PC0 to PC1 and examined the outbound PDU d
 | ICMP Code | 0 |
 | TTL | 255 |
 | EtherType | 0x0800 (IPv4) |
+
+### ICMP Packet Analysis
+
+![ICMP Packet Analysis](screenshots/09-ICMP-Packet-Analysis.png)
 
 ## Skills Demonstrated
 
